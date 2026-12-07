@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar - pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="radar-dot" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Which pre-token protocol is worth farming next, and what to do about it</p>
+    </div>
+  </div>
+  <div class="snapshot-meta" id="snapshot-meta"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Radar summary"></section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="control grow">
+    <span>Search</span>
+    <input id="q" type="search" placeholder="Name, slug, category or chain..." autocomplete="off">
+  </label>
+  <label class="control">
+    <span>Category</span>
+    <select id="category"></select>
+  </label>
+  <label class="control">
+    <span>Chain</span>
+    <select id="chain"></select>
+  </label>
+  <label class="control">
+    <span>Min TVL</span>
+    <select id="min-tvl">
+      <option value="0">Any</option>
+      <option value="10000000">$10M+</option>
+      <option value="50000000">$50M+ (watchlist floor)</option>
+      <option value="200000000">$200M+</option>
+      <option value="1000000000">$1B+</option>
+    </select>
+  </label>
+  <label class="control">
+    <span>Sort by</span>
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="score">Radar score</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d growth</option>
+      <option value="age">Age (oldest)</option>
+    </select>
+  </label>
+  <label class="control check">
+    <input id="watchlist-only" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="result-line" id="result-line" role="status"></p>
+
+<main class="layout">
+  <section class="board-wrap" aria-label="Ranked board">
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th class="num">Implied value</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Age</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches these filters. Loosen the search or reset.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <p class="detail-hint">Select a protocol to see its value model breakdown and farm plan.</p>
+  </aside>
+</main>
+
+<section class="panel" aria-label="How the model works">
+  <h2>How the implied value is built</h2>
+  <div class="model-grid" id="model-grid"></div>
+  <p class="fineprint" id="model-note"></p>
+</section>
+
+<section class="panel" aria-label="Live token comparison">
+  <h2>Already trading: the peer set</h2>
+  <p class="fineprint">Protocols whose token already trades are never ranked above. They set the
+  category multiples: each category's median market-cap-to-TVL ratio, shrunk toward the global
+  median when the peer count is small.</p>
+  <div class="live-strip" id="live-strip"></div>
+</section>
+
+<footer class="footer" id="footer"></footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
